@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Untuk Najwa</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:black;color:white;overflow:hidden}
+
+/* OPENING */
+#opening{position:fixed;inset:0;z-index:10}
+#opening video{width:100%;height:100%;object-fit:cover}
+.enter{
+ position:absolute;bottom:8%;left:50%;transform:translateX(-50%);
+ padding:16px 44px;border-radius:30px;
+ background:rgba(255,255,255,.95);
+ border:none;font-size:18px;font-weight:600;cursor:pointer
+}
+
+/* METEOR */
+canvas{position:fixed;inset:0;z-index:1;pointer-events:none}
+
+/* SLIDE */
+#popup{
+ position:fixed;inset:0;
+ display:none;justify-content:center;align-items:center;
+ background:rgba(0,0,0,.75);z-index:3
+}
+.slide{
+ width:92%;max-width:1100px;height:82%;
+ display:flex;gap:30px;
+ background:rgba(0,0,0,.5);
+ backdrop-filter:blur(10px);
+ border-radius:22px;padding:35px;
+ animation:cinema .9s
+}
+@keyframes cinema{
+ from{opacity:0;transform:translateY(60px) scale(.95)}
+ to{opacity:1}
+}
+.slide img{
+ width:42%;border-radius:18px;object-fit:cover
+}
+.content{flex:1;overflow-y:auto;padding-right:10px}
+.content h2{font-size:2.5em;margin-bottom:18px}
+.content p{line-height:1.9;font-size:1.05em;opacity:.96}
+
+/* ENDING */
+#ending{
+ position:fixed;inset:0;
+ display:none;justify-content:center;align-items:center;
+ background:black;z-index:5;text-align:center
+}
+#ending h1{font-size:3em;animation:fade 4s forwards}
+#ending p{margin-top:25px;font-size:1.2em;opacity:.85;animation:fade 6s forwards}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+audio{display:none}
+</style>
+</head>
+
+<body>
+
+<!-- OPENING -->
+<div id="opening">
+ <video autoplay muted>
+  <source src="opening.mp4" type="video/mp4">
+ </video>
+ <button class="enter" onclick="start()">Masuk ke Cerita ✨</button>
+</div>
+
+<canvas id="meteor"></canvas>
+
+<!-- SLIDE -->
+<div id="popup">
+ <div class="slide">
+  <img id="img">
+  <div class="content">
+   <h2 id="title"></h2>
+   <p id="text"></p>
+  </div>
+ </div>
+</div>
+
+<!-- ENDING -->
+<div id="ending">
+ <div>
+  <h1>Selamat Ulang Tahun, Najwa ✨</h1>
+  <p>
+   Jika suatu hari dunia terasa terlalu bising,<br>
+   ingatlah…<br><br>
+   ada semesta yang pernah merayakanmu,<br>
+   tepat pada 23 Desember,<br>
+   hanya karena kamu ada.
+  </p>
+ </div>
+</div>
+
+<audio id="music" src="sparkle.mp3"></audio>
+
+<script>
+/* SLIDE DATA */
+const slides=[
+{
+ title:"Harapan",
+ img:"https://wallpaperaccess.com/full/3014715.jpg",
+ text:`Najwa,
+Tidak ada harapan yang terlalu sederhana untuk didoakan.
+Semoga setiap langkahmu selalu menemukan arah,
+bahkan ketika kamu sendiri belum tahu ke mana harus pergi.
+
+Semoga hidupmu tidak selalu mudah,
+tapi selalu bermakna.`
+},
+{
+ title:"Kenangan",
+ img:"https://wallpaperaccess.com/full/3014722.jpg",
+ text:`Ada kenangan yang tidak pernah kamu ceritakan,
+tapi diam-diam membentuk dirimu hari ini.
+
+Dan itu tidak apa-apa.
+Tidak semua hal harus dijelaskan
+untuk menjadi berarti.`
+},
+{
+ title:"Takdir",
+ img:"https://wallpaperaccess.com/full/3014730.jpg",
+ text:`Takdir jarang datang dengan penjelasan.
+Ia hanya hadir,
+lalu mengubah cara kita melihat dunia.
+
+Mungkin seperti itu juga hidupmu —
+pelan, misterius,
+tapi indah ketika dilihat kembali.`
+},
+{
+ title:"Impian",
+ img:"https://wallpaperaccess.com/full/3014741.jpg",
+ text:`Jangan pernah merasa mimpimu terlalu tinggi.
+Langit saja memberi ruang
+bagi cahaya untuk jatuh dan bersinar.
+
+Dan kamu pantas untuk itu.`
+},
+{
+ title:"Masa Depan",
+ img:"https://wallpaperaccess.com/full/3014748.jpg",
+ text:`Semoga masa depanmu lembut padamu.
+Dipenuhi pagi yang tenang,
+dan malam yang membuatmu merasa cukup
+menjadi dirimu sendiri.`
+},
+{
+ title:"Untuk Najwa",
+ img:"https://wallpaperaccess.com/full/3014756.jpg",
+ text:`Terima kasih karena sudah bertahan sejauh ini.
+Terima kasih karena tidak menyerah,
+meski dunia tidak selalu ramah.
+
+Selamat ulang tahun, Najwa.
+Kamu lebih berharga dari yang kamu sadari.`
+}
+];
+
+let i=0;
+const popup=document.getElementById('popup');
+const music=document.getElementById('music');
+
+/* START */
+function start(){
+ opening.style.display="none";
+ popup.style.display="flex";
+ music.volume=0;
+ music.play();
+ fadeInMusic();
+ show();
+}
+
+/* MUSIC FADE */
+function fadeInMusic(){
+ let v=0;
+ let f=setInterval(()=>{
+  v+=0.02;
+  music.volume=v;
+  if(v>=1) clearInterval(f);
+ },100);
+}
+
+/* SLIDE */
+function show(){
+ img.src=slides[i].img;
+ title.innerText=slides[i].title;
+ text.innerText=slides[i].text;
+}
+
+/* SWIPE */
+let sx=0;
+popup.addEventListener("touchstart",e=>sx=e.touches[0].clientX);
+popup.addEventListener("touchend",e=>{
+ let ex=e.changedTouches[0].clientX;
+ if(sx-ex>60) next();
+});
+document.addEventListener("keydown",e=>{
+ if(e.key==="ArrowRight") next();
+});
+
+/* NEXT */
+function next(){
+ i++;
+ if(i>=slides.length){
+  popup.style.display="none";
+  end();
+ }else show();
+}
+
+/* ENDING */
+function end(){
+ document.getElementById("ending").style.display="flex";
+ fadeOutMusic();
+}
+
+/* MUSIC OUT */
+function fadeOutMusic(){
+ let f=setInterval(()=>{
+  music.volume-=0.02;
+  if(music.volume<=0) clearInterval(f);
+ },120);
+}
+
+/* METEOR */
+const c=document.getElementById("meteor");
+const ctx=c.getContext("2d");
+c.width=innerWidth;c.height=innerHeight;
+let meteors=[];
+let intensity=500;
+
+setInterval(()=>{
+ meteors.push({
+  x:Math.random()*c.width,
+  y:-20,
+  vx:3,
+  vy:7,
+  life:120
+ });
+},intensity);
+
+function animate(){
+ ctx.clearRect(0,0,c.width,c.height);
+ meteors.forEach(m=>{
+  ctx.strokeStyle="rgba(255,255,255,.8)";
+  ctx.beginPath();
+  ctx.moveTo(m.x,m.y);
+  ctx.lineTo(m.x-m.vx*6,m.y-m.vy*6);
+  ctx.stroke();
+  m.x+=m.vx;m.y+=m.vy;m.life--;
+ });
+ meteors=meteors.filter(m=>m.life>0);
+ requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+</html>
