@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Untuk Najwa ✨</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+body{
+    background:black;
+    color:white;
+    overflow:hidden;
+}
+
+/* OPENING */
+#opening{
+    position:fixed;
+    inset:0;
+    z-index:10;
+}
+#opening video{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+.enter{
+    position:absolute;
+    bottom:8%;
+    left:50%;
+    transform:translateX(-50%);
+    padding:16px 44px;
+    border-radius:30px;
+    background:rgba(255,255,255,.95);
+    border:none;
+    font-size:18px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+/* CANVAS METEOR */
+canvas{
+    position:fixed;
+    inset:0;
+    z-index:1;
+    pointer-events:none;
+}
+
+/* SLIDE */
+.popup{
+    position:fixed;
+    inset:0;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    background:rgba(0,0,0,.7);
+    z-index:3;
+}
+
+.slide{
+    width:90%;
+    max-width:1000px;
+    height:80%;
+    display:flex;
+    gap:25px;
+    background:rgba(0,0,0,.5);
+    backdrop-filter:blur(10px);
+    border-radius:20px;
+    padding:30px;
+    animation:cinematic .7s;
+}
+
+@keyframes cinematic{
+    from{opacity:0;transform:translateY(40px) scale(.95);}
+    to{opacity:1;}
+}
+
+.slide img{
+    width:40%;
+    border-radius:16px;
+    object-fit:cover;
+}
+
+.content{
+    flex:1;
+    overflow-y:auto;
+}
+.content h2{
+    font-size:2.3em;
+    margin-bottom:15px;
+}
+.content p{
+    line-height:1.9;
+    opacity:.95;
+}
+
+/* ENDING */
+#ending{
+    position:fixed;
+    inset:0;
+    background:black;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    z-index:5;
+}
+
+#ending h1{
+    font-size:3em;
+    animation:fadein 4s forwards;
+}
+#ending p{
+    margin-top:20px;
+    font-size:1.2em;
+    opacity:.8;
+    animation:fadein 6s forwards;
+}
+
+@keyframes fadein{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+audio{display:none;}
+</style>
+</head>
+
+<body>
+
+<!-- OPENING -->
+<div id="opening">
+    <video autoplay muted>
+        <source src="opening.mp4" type="video/mp4">
+    </video>
+    <button class="enter" onclick="enterSite()">Masuk ke Cerita ✨</button>
+</div>
+
+<canvas id="meteor"></canvas>
+
+<!-- SLIDE -->
+<div class="popup" id="popup">
+    <div class="slide">
+        <img id="img">
+        <div class="content">
+            <h2 id="title"></h2>
+            <p id="text"></p>
+        </div>
+    </div>
+</div>
+
+<!-- ENDING -->
+<div id="ending">
+    <div>
+        <h1>Selamat Ulang Tahun, Najwa ✨</h1>
+        <p>Jika suatu hari kamu lupa betapa berharganya dirimu,<br>ingatlah bahwa semesta pernah merayakanmu.</p>
+    </div>
+</div>
+
+<audio id="music" src="sparkle.mp3"></audio>
+
+<script>
+/* SLIDES */
+let slides=[
+{
+title:"Harapan",
+img:"https://wallpaperaccess.com/full/3014715.jpg",
+text:"Najwa, semoga hidupmu selalu menemukan jalannya, bahkan ketika kamu tidak tahu harus ke mana."
+},
+{
+title:"Kenangan",
+img:"https://wallpaperaccess.com/full/3014722.jpg",
+text:"Tidak semua kenangan perlu dikenang dengan suara keras. Beberapa cukup disimpan, dan dirasakan."
+},
+{
+title:"Takdir",
+img:"https://wallpaperaccess.com/full/3014730.jpg",
+text:"Takdir tidak selalu menjelaskan dirinya. Ia hanya datang, lalu mengubah segalanya."
+},
+{
+title:"Impian",
+img:"https://wallpaperaccess.com/full/3014741.jpg",
+text:"Jangan takut bermimpi. Bahkan langit pun memberi ruang bagi cahaya untuk jatuh."
+},
+{
+title:"Masa Depan",
+img:"https://wallpaperaccess.com/full/3014748.jpg",
+text:"Semoga masa depanmu lembut padamu."
+},
+{
+title:"Untuk Najwa",
+img:"https://wallpaperaccess.com/full/3014756.jpg",
+text:"Terima kasih sudah bertahan. Kamu lebih kuat dari yang kamu kira."
+}
+];
+
+let i=0;
+const popup=document.getElementById('popup');
+
+function showSlide(){
+    img.src=slides[i].img;
+    title.innerText=slides[i].title;
+    text.innerText=slides[i].text;
+}
+
+function enterSite(){
+    opening.style.display="none";
+    popup.style.display="flex";
+    music.play();
+    showSlide();
+}
+
+/* SWIPE */
+let startX=0;
+popup.addEventListener('touchstart',e=>startX=e.touches[0].clientX);
+popup.addEventListener('touchend',e=>{
+    let endX=e.changedTouches[0].clientX;
+    if(startX-endX>50) next();
+});
+
+document.addEventListener('keydown',e=>{
+    if(e.key==="ArrowRight") next();
+});
+
+function next(){
+    i++;
+    if(i>=slides.length){
+        popup.style.display="none";
+        document.getElementById('ending').style.display="flex";
+    }else showSlide();
+}
+
+/* METEOR EFFECT */
+const c=document.getElementById('meteor');
+const ctx=c.getContext('2d');
+c.width=innerWidth;
+c.height=innerHeight;
+
+let meteors=[];
+setInterval(()=>meteors.push({
+    x:Math.random()*c.width,
+    y:-50,
+    vx:4,
+    vy:8,
+    life:100
+}),600); // ~ beat Sparkle
+
+function animate(){
+    ctx.clearRect(0,0,c.width,c.height);
+    meteors.forEach(m=>{
+        ctx.beginPath();
+        ctx.strokeStyle="white";
+        ctx.moveTo(m.x,m.y);
+        ctx.lineTo(m.x-m.vx*5,m.y-m.vy*5);
+        ctx.stroke();
+        m.x+=m.vx;
+        m.y+=m.vy;
+        m.life--;
+    });
+    meteors=meteors.filter(m=>m.life>0);
+    requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+</html>
